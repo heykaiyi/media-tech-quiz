@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>數位媒體刷題網</title>
+<style>
+:root{color-scheme:light;--ink:#182d24;--green:#205b43;--line:#dbe5db;--paper:#f2f5ed}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:780px;margin:auto;padding:clamp(18px,5vw,52px)}
+header{padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:24px}
+header p{margin:0;color:var(--green);font-weight:650}
+h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.2;letter-spacing:-.045em;margin:8px 0 0}
+h2{font-size:clamp(1.3rem,4vw,1.75rem);line-height:1.45;margin:12px 0 20px}
+section{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(16px,4vw,32px);box-shadow:0 10px 38px #1833210b}
+.controls,.actions,.metrics{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.controls{margin-bottom:22px}
+label{font-weight:600}
+button,select{min-height:44px;border-radius:10px;border:1px solid #becfc2;background:white;color:inherit;padding:8px 14px;font:inherit}
+button{cursor:pointer;font-weight:600}
+button:focus-visible,select:focus-visible{outline:3px solid #438769;outline-offset:3px}
+button:hover:not(:disabled){background:#eaf3ec}
+button:disabled{cursor:default}
+.primary{background:var(--green);color:white;border-color:var(--green)}
+.primary:hover:not(:disabled){background:#164a35}
+.metrics{justify-content:space-between;color:#425c50;font-size:.91rem;font-weight:650}
+progress{width:100%;height:8px;display:block;margin:10px 0 18px;accent-color:var(--green)}
+#chapter{color:#425c50;font-size:.92rem;margin:0}
+#options{display:grid;gap:9px}
+.choice{text-align:left;display:flex;align-items:center;gap:12px;min-height:54px;width:100%}
+.letter{background:#edf2ed;border-radius:7px;min-width:32px;text-align:center;line-height:30px}
+.choice.right{background:#e2f4e8;border-color:#3e8763}
+.choice.wrong{background:#fceae7;border-color:#b75a51}
+#feedback{margin:12px 0 0;min-height:26px;font-weight:650}
+.actions{margin-top:12px}
+#summary p{font-size:1.1rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><p>第 7–10 章 · 59 題</p><h1>數位媒體刷題網</h1></header>
+<div class="controls">
+<label for="scope">練習範圍</label>
+<select id="scope"><option value="all">全部章節</option></select>
+<label><input type="checkbox" id="random"> 隨機題序</label>
+<button id="start">開始新一輪</button>
+</div>
+<section id="quiz" aria-labelledby="question">
+<div class="metrics"><span id="position"></span><span id="score"></span></div>
+<progress id="progress" aria-label="作答進度"></progress>
+<p id="chapter"></p>
+<h2 id="question" tabindex="-1"></h2>
+<div id="options"></div>
+<p id="feedback" role="status"></p>
+<div class="actions"><button id="next" class="primary" hidden>下一題</button></div>
+</section>
+<section id="summary" aria-labelledby="result" hidden>
+<h2 id="result" tabindex="-1">本輪練習完成</h2>
+<p id="resultText"></p>
+<div class="actions"><button id="retry" class="primary">重練本輪錯題</button><button id="again">再練一次</button></div>
+</section>
+<noscript>請啟用 JavaScript 以開始刷題。</noscript>
+</main>
+<script id="bank" type="text/plain">
+7|數位媒體與內容分發技術
+B|數位媒體與傳統媒體最大差異在於哪一項？|成本高昂|可互動性|僅限於影音內容|較慢的傳播速度
+D|下列何者屬於常見的數位媒體形式？|報紙|廣播|電視劇|線上串流平台
+B|哪一種技術主要應用於音訊壓縮？|JPEG|MP3|MPEG-4|PNG
+C|在串流技術中，緩衝區的主要功能為何？|提供字幕翻譯|減少廣告干擾|確保播放連續順暢|改善畫質解析度
+C|Content Delivery Network（CDN）主要解決哪項問題？|僅支援靜態圖片|增加使用者帳號安全性|提升內容傳輸效率與速度|防止病毒入侵
+A|數位媒體平台透過何種技術來推薦內容給使用者？|演算法推薦|手動篩選|純隨機分配|公平抽樣機制
+B|何者為典型的視訊壓縮格式？|FLAC|MP4|PDF|DOCX
+C|下列哪一項並非串流影音的優勢？|即時觀看|不佔用裝置空間|離線永久保存|可調整畫質
+A|哪一個平台最具代表性地改變了使用者觀看習慣？|Netflix|CNN|MTV|National Geographic
+C|數位內容版權保護常使用哪項技術？|CDN|VPN|DRM|SSD
+B|適應型串流的核心原理是？|根據使用者裝置自動開啟字幕|自動根據網路狀況調整畫質|根據時間自動選擇節目|停止傳輸以節省頻寬
+B|使用者產生內容最常見於下列哪類平台？|Amazon|YouTube|Google Maps|Dropbox
+C|數位媒體去中心化分發的特徵是什麼？|全部內容來自單一伺服器|僅可透過官方網站瀏覽|多節點同時傳送內容|不需要互聯網連線
+A|串流影音平台常使用哪種協定進行傳輸？|HTTP|FTP|SMTP|SNMP
+C|下列哪項不是數位內容分發的主要挑戰？|使用者認知不足|網路頻寬受限|資料儲存空間充足|智慧型裝置相容性
+8|虛擬實境（VR）與擴增實境（AR）的匯流應用
+B|下列哪一項最能正確描述虛擬實境（VR）的概念？|在真實世界中增添數位資訊|完全沉浸在數位生成的虛擬環境中|使用社群平台交流資訊|利用 AI 進行數據分析
+B|擴增實境（AR）技術的核心特點為何？|完整取代現實視覺|在真實環境中疊加虛擬資訊|運用衛星定位顯示資訊|僅支援室內使用
+C|VR 技術主要透過下列何種裝置提供沉浸式體驗？|螢幕保護程式|智慧型手機|頭戴式顯示器|平板電腦
+C|下列哪一項是 AR 應用的實際例子？|沉浸式虛擬博物館|360 度虛擬環景旅遊|手機鏡頭結合實景導覽資訊|使用 VR 頭盔進行遊戲
+C|MR（混合實境）技術的特點為何？|僅結合 AR 與 GPS 資訊|完全虛擬而非互動式|結合真實與虛擬，並能互動|僅限單一產業使用
+B|下列哪一項技術與 VR 最密切相關？|區塊鏈|立體圖像呈現|RFID 感應|雲端儲存服務
+B|擴增實境技術在教育上的應用，最可能帶來什麼效益？|降低學生注意力|提高學習內容沉浸感與互動性|完全取代老師的教學|減少教材的內容
+C|在 AR 應用中，通常需要依賴哪一項來辨識環境？|網頁設計技術|QR 碼掃描|影像辨識或 GPS|螢幕錄影
+C|目前哪一個產業大量導入 AR 進行虛實整合應用？|出版業|製造業|零售與行銷業|房地產管理業
+B|哪一種 VR 應用最符合「沉浸式學習」的概念？|線上問卷調查|多人 VR 模擬實驗室操作|電子書閱讀|音樂播放清單設計
+C|下列哪一項不是 VR 的常見應用場景？|醫療模擬訓練|模擬戰爭遊戲|純語音聊天軟體|虛擬實境導覽
+B|AR 與 VR 在體驗層面上最大的差異為何？|AR 僅能用於手機|VR 為全沉浸式，AR 為半沉浸式|VR 比 AR 成本低|AR 無需任何裝置輔助
+B|對企業而言，AR/VR 的導入最主要的挑戰為何？|員工出勤率|資安與隱私保護|社群媒體操作|撰寫電子報
+B|AR/VR 的應用設計應優先考量哪一項因素？|廣告流量變現|使用者體驗與互動性|純粹科技炫技|運算記憶體效能
+B|未來 AR/VR 整合的趨勢將朝向下列哪一方向？|低互動、單向傳播|無裝置環境呈現與沉浸式整合|以紙本內容為主體|完全放棄虛擬導覽
+9|媒體傳播對產業的影響
+B|媒體傳播對於產業影響最主要的特性為下列何者？|穩定性高|即時性與擴散性|成本高昂|僅限傳統產業
+C|媒體對產業品牌形象的影響，主要是透過哪一種機制？|內部管理制度|客戶滿意度調查|大眾印象的建立與傳播|市場供需法則
+B|在數位轉型下，企業運用媒體的主要目的為何？|降低人工成本|宣傳與行銷|擴張實體據點|提高稅務效率
+B|媒體產業融合指的是：|僅用文字媒體進行傳播|傳統與數位媒體的整合應用|廣播與電視的對立競爭|將實體產品轉為電子書
+A|下列何者屬於產業受媒體影響的實際案例？|餐廳使用社群平台吸引客人|農產品依季節調整價格|建築業只靠實地參訪推廣|傳統電影院排斥串流平台
+C|社群媒體行銷的主要優勢為何？|傳播緩慢|缺乏互動|精準目標受眾|僅限圖片內容
+C|以下哪一項不是媒體對產業的影響？|創造新商業模式|降低社會溝通成本|封閉消費者資訊管道|提高品牌曝光度
+C|電子商務興起的媒體推手主要為：|報紙|傳真機|網路與社群媒體|郵寄行銷
+B|產業中的媒體素養有助於企業：|減少使用科技|避免媒體風險與錯誤資訊|限制顧客的留言|完全關閉評論系統
+C|媒體影響力最大的關鍵特徵為何？|獨佔性|分散性|傳播範圍廣與即時性|僅適用教育機構
+C|用戶生成內容（UGC）對企業代表什麼？|僅限內部使用|企業自行產出新聞|消費者參與行銷與品牌建立|轉為實體報紙印刷
+C|媒體的負面效應可能造成：|價格降低|營運地點增加|品牌危機與形象損害|行銷預算變多
+C|在產業變革中，媒體的角色不包括下列哪一項？|創造議題|引導消費|管理人事制度|增加顧客參與
+B|數位媒體時代，企業應如何應對評論風險？|刪除所有留言|建立即時回應與危機處理機制|停用所有社群帳號|僅與媒體合作，不與顧客互動
+10|人工智慧（AI）的技術發展與應用
+C|人工智慧的主要目的是？|增加人類的娛樂時間|完全取代人類職位|建立模擬人類智慧的系統|降低網路速度
+C|下列何者不屬於人工智慧的應用領域？|自動駕駛|醫療診斷|人工災害製造|金融風險評估
+B|機器學習（Machine Learning）最主要的特色是？|需固定手動輸入規則|能從數據中學習與改進|只能執行重複指令|完全不需要資料集訓練
+C|深度學習（Deep Learning）主要使用何種神經網路結構？|平面網狀結構|雙核心機器模型|多層神經網路|二維矩陣搜尋樹
+B|人工智慧中的「自然語言處理」主要應用在？|血壓量測|語音識別與語意理解|車速控制|生物辨識加密
+C|AI 技術能夠協助進行下列哪一項分析？|天氣統計無關數據|心理建設模型建置|大數據中的趨勢預測|純感覺性的藝術創作
+B|「監督式學習」與「非監督式學習」的主要差異是？|是否需要 GPU 加速|是否需標註資料進行訓練|是否可在網路上執行|是否可使用中文語料庫
+C|在金融科技應用中，AI 可用來進行何種分析？|保單密碼記錄|銀行員工行為監控|欺詐偵測與風險控管|道德判斷指數測試
+B|下列何者為 AI 在教育領域的應用？|教師的身分驗證|學生智能化學習診斷系統|教室的電燈控制|學期末分數人工統計
+C|AI 系統在執行預測任務時最依賴的資源是？|演算法的命名|隨機生成數字|大量高品質資料|手動編碼流程
+B|人工智慧倫理問題主要與下列何者有關？|社群網站速度|演算法偏見與資料濫用|電腦硬體規格|遊戲視覺效果設計
+C|AI 技術若未妥善管理可能導致？|系統自動更新變慢|頁面排版不一致|隱私侵犯與歧視決策|開機速度變快
+C|人工智慧的發展對傳統產業造成的最大影響是？|增加雇用機會|降低資訊透明度|重構服務流程與商業模式|減少網頁閱讀率
+B|AI 模型訓練中使用的「標註資料」是指？|資料庫備份文件|已知輸入與對應輸出標記的數據|手寫紙本作業|軟體安裝檔案
+C|在智慧製造中應用 AI 可帶來哪些效益？|人工維修增加|訂單延遲率提高|預測性維護與產線自動化|完全停止人工參與
+</script>
+<script>
+const element = id => document.getElementById(id);
+const letters = "ABCD";
+const chapters = new Map();
+const questions = [];
+let chapter;
+let number;
+for (const line of element("bank").textContent.trim().split(/\r?\n/)) {
+  const [key, prompt, ...options] = line.split("|");
+  if (!options.length) {
+    chapter = key;
+    chapters.set(chapter, prompt);
+    number = 0;
+  } else {
+    questions.push({chapter, number: ++number, prompt, options, answer: letters.indexOf(key)});
+  }
+}
+for (const [id, title] of chapters) {
+  element("scope").add(new Option("第 " + id + " 章 · " + title, id));
+}
+let round, index, correct, wrong, answered;
+function begin(items, focus = true) {
+  round = [...items];
+  if (element("random").checked) {
+    for (let i = round.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [round[i], round[j]] = [round[j], round[i]];
+    }
+  }
+  index = 0;
+  correct = 0;
+  wrong = [];
+  element("quiz").hidden = false;
+  element("summary").hidden = true;
+  showQuestion(focus);
+}
+function selectedQuestions() {
+  const scope = element("scope").value;
+  return questions.filter(question => scope === "all" || question.chapter === scope);
+}
+function updateProgress() {
+  element("score").textContent = "答對 " + correct + " · 答錯 " + wrong.length;
+  element("progress").max = round.length;
+  element("progress").value = correct + wrong.length;
+}
+function showQuestion(focus) {
+  const question = round[index];
+  answered = false;
+  element("position").textContent = "第 " + (index + 1) + " 題 / 共 " + round.length + " 題";
+  element("chapter").textContent = "第 " + question.chapter + " 章 · " + chapters.get(question.chapter) + " · 原題 " + question.number;
+  element("question").textContent = question.prompt;
+  element("feedback").textContent = "";
+  element("next").hidden = true;
+  const options = element("options");
+  options.replaceChildren();
+  question.options.forEach((text, i) => {
+    const button = document.createElement("button");
+    button.className = "choice";
+    const label = document.createElement("span");
+    label.className = "letter";
+    label.textContent = letters[i];
+    button.append(label, document.createTextNode(text));
+    button.addEventListener("click", () => submit(i));
+    options.append(button);
+  });
+  updateProgress();
+  if (focus) element("question").focus();
+}
+function submit(choice) {
+  if (answered) return;
+  answered = true;
+  const question = round[index];
+  const right = choice === question.answer;
+  if (right) correct++;
+  else wrong.push(question);
+  Array.from(element("options").children).forEach((button, i) => {
+    button.disabled = true;
+    if (i === question.answer) button.classList.add("right");
+    else if (i === choice) button.classList.add("wrong");
+  });
+  element("feedback").textContent = (right ? "答對了！" : "答錯了。") +
+    "正解為 " + letters[question.answer] + "．" + question.options[question.answer];
+  updateProgress();
+  element("next").textContent = index + 1 === round.length ? "查看成績" : "下一題";
+  element("next").hidden = false;
+  element("next").focus();
+}
+function advance() {
+  if (!answered) return;
+  index++;
+  if (index < round.length) {
+    showQuestion(true);
+    return;
+  }
+  element("quiz").hidden = true;
+  element("summary").hidden = false;
+  const rate = Math.round(correct * 100 / round.length);
+  element("resultText").textContent = "答對 " + correct + " / " + round.length + " 題，正確率 " + rate + "%";
+  element("retry").hidden = !wrong.length;
+  element("result").focus();
+}
+element("start").addEventListener("click", () => begin(selectedQuestions()));
+element("scope").addEventListener("change", () => begin(selectedQuestions()));
+element("next").addEventListener("click", advance);
+element("retry").addEventListener("click", () => begin(wrong));
+element("again").addEventListener("click", () => begin(round));
+begin(selectedQuestions(), false);
+</script>
+</body>
+</html>
