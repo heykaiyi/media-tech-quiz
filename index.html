@@ -16,6 +16,10 @@ h2{font-size:clamp(1.3rem,4vw,1.75rem);line-height:1.45;margin:12px 0 20px}
 section{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(16px,4vw,32px);box-shadow:0 10px 38px #1833210b}
 .controls,.actions,.metrics{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
 .controls{margin-bottom:22px}
+.scope-field{display:flex;align-items:center;gap:10px;flex:1 1 260px;min-width:0}
+.scope-field label{flex:none}
+#scope{width:100%;min-width:0}
+.controls button{max-width:100%}
 label{font-weight:600}
 button,select{min-height:44px;border-radius:10px;border:1px solid #becfc2;background:white;color:inherit;padding:8px 14px;font:inherit}
 button{cursor:pointer;font-weight:600}
@@ -42,10 +46,13 @@ progress{width:100%;height:8px;display:block;margin:10px 0 18px;accent-color:var
 <main>
 <header><p>第 7–10 章 · 59 題</p><h1>數位媒體刷題網</h1></header>
 <div class="controls">
+<div class="scope-field">
 <label for="scope">練習範圍</label>
 <select id="scope"><option value="all">全部章節</option></select>
+</div>
 <label><input type="checkbox" id="random"> 隨機題序</label>
 <button id="start">開始新一輪</button>
+<button id="savedWrong" disabled>錯題本（0）</button>
 </div>
 <section id="quiz" aria-labelledby="question">
 <div class="metrics"><span id="position"></span><span id="score"></span></div>
@@ -145,8 +152,32 @@ for (const line of element("bank").textContent.trim().split(/\r?\n/)) {
     questions.push({chapter, number: ++number, prompt, options, answer: letters.indexOf(key)});
   }
 }
-for (const [id, title] of chapters) {
-  element("scope").add(new Option("第 " + id + " 章 · " + title, id));
+const shortTitles = {
+  7: "數位媒體與串流",
+  8: "VR／AR／MR",
+  9: "媒體與產業",
+  10: "人工智慧"
+};
+for (const id of chapters.keys()) {
+  element("scope").add(new Option("第 " + id + " 章 · " + shortTitles[id], id));
+}
+const storageKey = "media-tech-quiz.wrong.v1";
+const questionId = question => question.chapter + "-" + question.number;
+const savedWrong = new Set();
+try {
+  const stored = JSON.parse(localStorage.getItem(storageKey));
+  if (Array.isArray(stored)) {
+    for (const question of questions) {
+      const id = questionId(question);
+      if (stored.includes(id)) savedWrong.add(id);
+    }
+  }
+} catch {
+  // Keep the notebook available in memory when browser storage is unavailable.
+}
+function updateNotebook() {
+  element("savedWrong").textContent = "錯題本（" + savedWrong.size + "）";
+  element("savedWrong").disabled = savedWrong.size === 0;
 }
 let round, index, correct, wrong, answered;
 function begin(items, focus = true) {
@@ -201,8 +232,20 @@ function submit(choice) {
   answered = true;
   const question = round[index];
   const right = choice === question.answer;
-  if (right) correct++;
-  else wrong.push(question);
+  const id = questionId(question);
+  if (right) {
+    correct++;
+    savedWrong.delete(id);
+  } else {
+    wrong.push(question);
+    savedWrong.add(id);
+  }
+  try {
+    localStorage.setItem(storageKey, JSON.stringify([...savedWrong]));
+  } catch {
+    // The current tab still keeps the notebook in memory.
+  }
+  updateNotebook();
   Array.from(element("options").children).forEach((button, i) => {
     button.disabled = true;
     if (i === question.answer) button.classList.add("right");
@@ -230,10 +273,15 @@ function advance() {
   element("result").focus();
 }
 element("start").addEventListener("click", () => begin(selectedQuestions()));
+element("savedWrong").addEventListener("click", () => {
+  const items = questions.filter(question => savedWrong.has(questionId(question)));
+  if (items.length) begin(items);
+});
 element("scope").addEventListener("change", () => begin(selectedQuestions()));
 element("next").addEventListener("click", advance);
 element("retry").addEventListener("click", () => begin(wrong));
 element("again").addEventListener("click", () => begin(round));
+updateNotebook();
 begin(selectedQuestions(), false);
 </script>
 </body>
